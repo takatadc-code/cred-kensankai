@@ -82,7 +82,7 @@
 ]
 </script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Noto+Sans+JP:wght@300;400;500;700&family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Noto+Sans+JP:wght@300;400;500;700&family=Cinzel:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
   :root {
     --brown-dark: #3C2415;
@@ -222,124 +222,204 @@
   }
 
   /* ─── Hero ─── */
+  /* 左に言葉と次回日程、右に ProErgo 実習の3枚。「3名に3台」を写真の枚数で見せる。 */
   .hero {
-    height: 100vh;
-    min-height: 700px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    --h-bg: #1f120a; --h-bg2: #2e1b0f; --h-cream: #f7f1e6; --h-text: #e9dfcd;
+    --h-gold: #c9a45c; --h-gold-soft: #e6d2a4; --h-line: rgba(201,164,92,.36);
+    --h-alert: #ee8d74; --h-cap: #cdbfa8;
+    --f-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --f-latin: 'Cinzel', 'Times New Roman', serif;
     position: relative;
     overflow: hidden;
-    background: var(--brown-dark);
+    padding-top: 66px; /* 固定ナビの高さ */
+    background: linear-gradient(160deg, var(--h-bg2) 0%, var(--h-bg) 55%);
+    color: var(--h-cream);
+    font-weight: 400;
+    line-height: 1.8;
   }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background-image: url('images/group-overview.jpg');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.3;
-    animation: heroZoom 20s ease-out forwards;
-  }
-  @keyframes heroZoom {
-    from { transform: scale(1.1); }
-    to { transform: scale(1); }
-  }
-  .hero::after {
+  .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(60,36,21,0.3) 0%, rgba(60,36,21,0.6) 50%, rgba(60,36,21,0.8) 100%);
     pointer-events: none;
+    background: radial-gradient(55% 48% at 80% 12%, rgba(201,164,92,.17), transparent 70%);
   }
-  .hero-content {
+  .s-grid {
     position: relative;
-    z-index: 1;
-    text-align: center;
-    color: var(--white);
-    padding: 2rem;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 6fr);
+    gap: clamp(24px, 4vw, 60px);
+    padding: clamp(28px, 4.6vw, 60px) clamp(18px, 4vw, 48px) clamp(30px, 4.6vw, 56px);
+    align-items: center;
   }
-  .hero-logo {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 2rem;
-    opacity: 0;
-    animation: heroFadeUp 1s ease-out 0.3s forwards;
-  }
-  .hero-logo img { width: 100%; height: 100%; object-fit: contain; }
-  .hero h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(3rem, 6vw, 5rem);
+  .s-copy { min-width: 0; }
+  .s-h {
+    font-family: var(--f-display);
     font-weight: 700;
-    letter-spacing: 0.25em;
-    margin-bottom: 0.3rem;
-    opacity: 0;
-    animation: heroFadeUp 1s ease-out 0.6s forwards;
-    text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+    font-size: clamp(30px, 4.1vw, 56px);
+    line-height: 1.35;
+    letter-spacing: .05em;
+    color: var(--h-cream);
   }
-  .hero-sub {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-    font-weight: 400;
-    font-style: italic;
-    letter-spacing: 0.3em;
-    margin-bottom: 2.5rem;
-    color: var(--gold-light);
-    opacity: 0;
-    animation: heroFadeUp 1s ease-out 0.9s forwards;
-  }
-  .hero-tagline {
-    font-size: 0.95rem;
-    font-weight: 300;
-    letter-spacing: 0.1em;
-    max-width: 600px;
-    margin: 0 auto 3rem;
-    line-height: 2.2;
-    color: rgba(255,255,255,0.8);
-    opacity: 0;
-    animation: heroFadeUp 1s ease-out 1.2s forwards;
-  }
-  .hero-cta {
-    display: inline-block;
-    padding: 1.2rem 3.5rem;
-    background: var(--gold);
-    color: var(--brown-dark);
-    text-decoration: none;
-    font-size: 1rem;
+  .s-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--f-latin);
     font-weight: 500;
-    letter-spacing: 0.15em;
-    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    opacity: 0;
-    animation: heroFadeUp 1s ease-out 1.5s forwards;
-    position: relative;
-    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.8;
+    letter-spacing: .32em;
+    color: var(--h-gold);
+    text-transform: uppercase;
   }
-  .hero-cta:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(197, 160, 89, 0.4);
+  .s-lead {
+    margin-top: 20px;
+    font-size: clamp(15px, 1.25vw, 17px);
+    line-height: 2.05;
+    color: var(--h-text);
+    max-width: 29em;
   }
-  .hero-cta-row {
+  .s-lead em {
+    font-style: normal;
+    color: var(--h-gold-soft);
+    border-bottom: 1px solid var(--h-line);
+    padding-bottom: 1px;
+    display: inline-block;
+    line-height: 1.6;
+  }
+  .s-facts {
     display: flex;
-    gap: 1rem;
-    justify-content: center;
+    margin-top: 28px;
+    border-top: 1px solid var(--h-line);
+    border-bottom: 1px solid var(--h-line);
+  }
+  .s-facts div {
+    padding: 13px clamp(12px, 1.6vw, 24px) 12px 0;
+    margin-right: clamp(12px, 1.6vw, 24px);
+    border-right: 1px solid var(--h-line);
+  }
+  .s-facts div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .s-facts dt { font-size: 11.5px; letter-spacing: .22em; color: var(--h-gold); }
+  .s-facts dd { margin-top: 2px; font-family: var(--f-display); font-size: 16px; line-height: 1.35; white-space: nowrap; }
+  .s-facts dd b {
+    font-family: var(--f-latin);
+    font-weight: 600;
+    font-size: clamp(25px, 2.5vw, 32px);
+    margin: 0 3px 0 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .s-facts dd .s-since { font-family: var(--f-latin); font-weight: 500; font-size: 14px; letter-spacing: .14em; margin-right: 6px; }
+  .s-facts dd small {
+    display: block;
+    font-family: var(--f-latin);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    color: var(--h-gold-soft);
+    margin-top: 2px;
+  }
+  .s-next { margin-top: 26px; }
+  .s-next-label { font-size: 11.5px; letter-spacing: .22em; color: var(--h-gold); }
+  .s-dates { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
+  .s-dates li {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-family: var(--f-latin);
+    font-weight: 500;
+    font-size: clamp(20px, 2vw, 26px);
+    letter-spacing: .04em;
+    line-height: 1.4;
   }
-  .hero-cta-ghost {
-    background: transparent;
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    animation-delay: 1.65s;
+  .s-dates small {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: .52em;
+    margin: 0 .2em 0 .25em;
+    color: var(--h-gold-soft);
+    letter-spacing: .05em;
   }
-  .hero-cta-ghost:hover {
-    background: rgba(197, 160, 89, 0.15);
+  .s-st {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: .12em;
+    border: 1px solid var(--h-line);
+    padding: 1px 10px;
+    color: var(--h-gold-soft);
+    line-height: 1.7;
   }
-  @media (max-width: 768px) {
-    .hero-cta { padding: 1rem 2rem; font-size: 0.95rem; }
-    .hero-cta-row { gap: 0.75rem; }
+  .s-st.alert { border-color: var(--h-alert); color: var(--h-alert); font-weight: 700; }
+  .s-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+  .s-btn {
+    background: var(--h-gold);
+    color: var(--h-bg);
+    font-weight: 700;
+    letter-spacing: .16em;
+    padding: 15px 30px;
+    font-size: 14.5px;
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
   }
-  @keyframes heroFadeUp {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
+  .s-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(197,160,89,.35); }
+  .s-btn:focus-visible, .s-link:focus-visible { outline: 2px solid var(--h-cream); outline-offset: 3px; }
+  .s-link {
+    color: var(--h-cream);
+    font-size: 13.5px;
+    letter-spacing: .08em;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--h-gold);
+  }
+  .s-photos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; min-width: 0; }
+  .s-tate {
+    writing-mode: vertical-rl;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(15px, 1.45vw, 19px);
+    letter-spacing: .36em;
+    color: var(--h-gold-soft);
+    border-right: 1px solid var(--h-line);
+    padding: 4px 14px 0 0;
+    white-space: nowrap;
+  }
+  .s-tri { min-width: 0; }
+  .s-panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-bottom: 26px; }
+  .s-pane { position: relative; aspect-ratio: 3 / 5.9; overflow: hidden; background: var(--h-bg); }
+  .s-pane:nth-child(2) { transform: translateY(26px); }
+  .s-pane img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.93) contrast(1.03); }
+  .s-pane span {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    font-family: var(--f-latin);
+    font-size: 12px;
+    letter-spacing: .22em;
+    color: var(--h-cream);
+    text-shadow: 0 1px 6px rgba(0,0,0,.75);
+  }
+  .s-tri figcaption { margin-top: 12px; font-size: 12.5px; color: var(--h-cap); letter-spacing: .04em; line-height: 1.8; }
+  @media (max-width: 880px) {
+    .s-grid { grid-template-columns: 1fr; }
+    .s-h { font-size: clamp(27px, 9vw, 56px); }
+    .s-photos { grid-template-columns: 1fr; }
+    .s-tate {
+      writing-mode: horizontal-tb;
+      border-right: 0;
+      border-bottom: 1px solid var(--h-line);
+      padding: 0 0 8px;
+      letter-spacing: .2em;
+    }
+    .s-pane { aspect-ratio: 3 / 4.4; }
+    .s-pane:nth-child(2) { transform: translateY(14px); }
+    .s-panes { gap: 6px; padding-bottom: 14px; }
+    .s-facts { flex-wrap: wrap; }
+    .s-facts div { padding-right: 14px; margin-right: 14px; }
+    .s-facts dd b { font-size: 27px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .s-pane img { transition: transform .6s ease; }
+    .s-pane:hover img { transform: scale(1.03); }
   }
 
   /* ─── Sections ─── */
@@ -1211,19 +1291,37 @@
 
 <!-- Hero -->
 <header class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-logo"><img src="images/logo.jpg" alt="C.R.E.D"></div>
-    <h1>C.R.E.D</h1>
-    <p class="hero-sub">"2-Day" Seminar</p>
-    <p class="hero-tagline">
-      手術用顕微鏡を用いた超精緻な歯科治療<br>
-      定員3名の少人数制ハンズオンセミナー<br>
-      2014年から12年の実績
-    </p>
-    <div class="hero-cta-row">
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd0A5N2_yn_jDSCJi1hWiOkqQTh7L0yV78x60HpB_ElyTDUnw/viewform?usp=header" target="_blank" rel="noopener" class="hero-cta">お申し込みフォーム</a>
-      <a href="#schedule" class="hero-cta hero-cta-ghost">開催日程を見る</a>
+  <div class="s-grid">
+    <div class="s-copy">
+      <h1 class="s-h"><span class="s-eyebrow">C.R.E.D "2-Day" Seminar ・ Kobe</span>治療の幅を拡げ、<br>長期安定を図る</h1>
+      <p class="s-lead">歯髄保存と修復治療を、7時間の講義と、<em>1人1台のマイクロスコープ実習</em>で学ぶ2日間。</p>
+      <dl class="s-facts">
+        <div><dt>定員</dt><dd><b>3</b>名</dd></div>
+        <div><dt>実習</dt><dd>1人<b>1</b>台<small>ZEISS OPMI ProErgo</small></dd></div>
+        <div><dt>開催</dt><dd><span class="s-since">Since</span><b>2014</b></dd></div>
+      </dl>
+      <div class="s-next">
+        <p class="s-next-label">次回の開催</p>
+        <ul class="s-dates">
+          <li><span>2027.1.30<small>土</small>– 31<small>日</small></span><span class="s-st alert">残席1</span></li>
+          <li><span>2027.2.27<small>土</small>– 28<small>日</small></span><span class="s-st">受付中</span></li>
+        </ul>
+        <div class="s-cta">
+          <a class="s-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd0A5N2_yn_jDSCJi1hWiOkqQTh7L0yV78x60HpB_ElyTDUnw/viewform?usp=header" target="_blank" rel="noopener">お申し込みフォーム</a>
+          <a class="s-link" href="#program">プログラムを見る</a>
+        </div>
+      </div>
+    </div>
+    <div class="s-photos">
+      <p class="s-tate">「ルーペ」から「マイクロ」へ。</p>
+      <figure class="s-tri">
+        <div class="s-panes">
+          <div class="s-pane"><img src="images/proergo-practice-1.jpg" alt="ProErgo を覗いて実習する受講生（1台目）" style="object-position:24% 50%"><span>01</span></div>
+          <div class="s-pane"><img src="images/proergo-practice-2.jpg" alt="ProErgo を覗いて実習する受講生（2台目）" style="object-position:20% 50%"><span>02</span></div>
+          <div class="s-pane"><img src="images/proergo-practice-3.jpg" alt="ProErgo を覗いて実習する受講生（3台目）" style="object-position:7% 50%"><span>03</span></div>
+        </div>
+        <figcaption>2026年10月開催（先行導入）の実習。受講生3名が、それぞれ1台の ProErgo を使いました。</figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -1239,10 +1337,10 @@
 <section class="about" id="about">
   <div class="container fade-in">
     <p class="section-label">About</p>
-    <h2 class="section-title">「治せる歯を、抜かない」ために</h2>
+    <h2 class="section-title"><span class="nw">「治せる歯を、</span><span class="nw">抜かない」</span><span class="nw">ために</span></h2>
     <div class="section-line"></div>
     <div class="about-text">
-      <p>C.R.E.D（Comprehensive Restorative & Esthetic Dentistry）セミナーは、歯髄保存と歯の保存に特化した2日間の実践講座です。「歯髄保存はできる」「安易な抜髄は必要ない」「長期予後のためにも予防のためにも咬合を無視できない」——そして「MTA神話の崩壊」「カリエスにプラークは関係ない！？」など、通説に切り込む独自の視点から、修復治療の本質に迫ります。</p>
+      <p>C.R.E.D（Comprehensive Restorative & Esthetic Dentistry）セミナーは、歯髄保存と歯の保存に特化した2日間の実践講座です。「歯髄保存はできる」「安易な抜髄は必要ない」「長期予後のためにも予防のためにも咬合を無視できない」——そして「MTA神話の崩壊」「深いう蝕は、マイクロクラックから始まる！？」など、通説に切り込む独自の視点から、修復治療の本質に迫ります。</p>
       <p>初日は7時間の講義で理論を体系的に学び、2日目は実際の臨床に即したハンズオン実習。部分断髄から天然前歯の審美レジン修復まで、手術用顕微鏡下での精緻な技術を、最大3名の少人数で徹底的に身につけます。</p>
     </div>
 
@@ -1293,8 +1391,9 @@
         <h3 class="day-title">講義</h3>
         <p class="day-time">11:00 – 19:00（7時間）</p>
         <div class="day-desc">
-          歯髄保存と歯の保存、修復治療について体系的に講義。MTA神話の崩壊、カリエスとプラークの関係性など、エビデンスに基づく独自の知見を共有します。通説を覆す視点から、明日の臨床が変わる7時間。<br><br>
-          <small style="color:var(--gold);font-weight:500;">★ 昼休みにDH 髙橋規子によるランチョンセミナーを開催</small>
+          深いう蝕は、なぜ深くなるのか。エナメル質の表層にとどまるう蝕と、歯髄に迫る深部う蝕とでは、成り立ちが違う——講義は、この高田の持論から始まります。鍵はマイクロクラックです。エナメル質のクラックが細菌の通り道となり、そこに咬合の力が加わって深部へ進むという視点から、う蝕治療を組み立て直します。<br><br>
+          続いて、介入するう蝕治療、間接覆髄・直接覆髄・断髄の使い分け、MTA神話の崩壊、歯髄保存と咬合、長期予後を見据えた治療計画へ。臨床での観察にもとづく独自の視点で、明日の臨床が変わる7時間です。<br><br>
+          治療した歯の長期予後を支えるのは、歯科衛生士による精密メインテナンスです。昼の時間には、歯科衛生士・髙橋規子がマイクロスコープを用いたメインテナンスを講義します。
         </div>
       </div>
       <div class="program-day stagger">
@@ -1423,7 +1522,7 @@
     </p>
     <img src="images/microscope-room.jpg" alt="OPMI ProErgo マイクロスコープ3台がデンタルチェアに設置された実習室" class="new-2027-photo fade-in" loading="lazy" width="1400" height="607">
     <div class="new-2027-catchcopy fade-in">
-      <span class="catch-ja">1人1台、最高峰。</span>
+      <span class="catch-ja"><span class="nw">1人1台、</span><span class="nw">最高峰。</span></span>
       <span class="catch-brand">ZEISS OPMI ProErgo</span>
     </div>
     <div class="new-2027-practice fade-in">
@@ -1447,8 +1546,8 @@
       </div>
       <div class="new-2027-card stagger">
         <p class="new-2027-card-number">03</p>
-        <h3>DH 髙橋規子のランチョンセミナー</h3>
-        <p>土曜の昼休みに、歯科衛生士・髙橋規子が衛生士目線から見たマイクロスコープ臨床をお話しします。Dr向け講義では触れない、チームとしての顕微鏡治療の在り方を共有。</p>
+        <h3>DHによる精密メインテナンス</h3>
+        <p>治療した歯を長く守るうえで欠かせないのが、歯科衛生士による精密メインテナンスです。土曜の昼の講義では、歯科衛生士・髙橋規子が、マイクロスコープを用いたメインテナンスの実際をお話しします。治療とメインテナンスを同じ視野で管理する、チームとしての顕微鏡治療の在り方を共有します。</p>
       </div>
       <div class="new-2027-card stagger">
         <p class="new-2027-card-number">04</p>
