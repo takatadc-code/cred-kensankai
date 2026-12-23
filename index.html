@@ -85,16 +85,20 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Noto+Sans+JP:wght@300;400;500;700&family=Cinzel:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
   :root {
-    --brown-dark: #3C2415;
+    --brown-dark: #1f120a;
     --brown: #6B4226;
     --brown-light: #A67B5B;
-    --gold: #C5A059;
-    --gold-light: #E8D5A8;
+    --gold: #c9a45c;
+    --gold-light: #e6d2a4;
     --cream: #FAF6F0;
     --cream-dark: #F0EBE3;
     --white: #FFFFFF;
     --text: #2D2D2D;
     --text-light: #666666;
+    --brown-mid: #2e1b0f;
+    --hairline: rgba(201,164,92,.36);
+    --f-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --f-latin: 'Cinzel', 'Times New Roman', serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -116,12 +120,12 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background: rgba(250, 246, 240, 0.95);
+    background: rgba(31, 18, 10, 0.94);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(107, 66, 38, 0.1);
+    border-bottom: 1px solid var(--hairline);
     transition: box-shadow 0.3s;
   }
-  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
   .nav-inner {
     max-width: 1200px;
     margin: 0 auto;
@@ -132,12 +136,18 @@
   }
   .nav-logo {
     height: 40px;
-    opacity: 0.9;
+    opacity: 1;
+    width: 40px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 4px;
+    object-fit: contain;
+    display: block;
   }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
   .nav-links a {
     text-decoration: none;
-    color: var(--brown);
+    color: var(--gold-light);
     font-size: 0.82rem;
     font-weight: 400;
     letter-spacing: 0.05em;
@@ -154,7 +164,7 @@
     background: var(--gold);
     transition: width 0.3s ease;
   }
-  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover { color: #fff; }
   .nav-links a:hover::after { width: 100%; }
 
   /* ─── Hamburger Menu ─── */
@@ -180,7 +190,7 @@
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--brown);
+    background: var(--gold-light);
     transition: all 0.3s;
   }
   .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
@@ -227,8 +237,6 @@
     --h-bg: #1f120a; --h-bg2: #2e1b0f; --h-cream: #f7f1e6; --h-text: #e9dfcd;
     --h-gold: #c9a45c; --h-gold-soft: #e6d2a4; --h-line: rgba(201,164,92,.36);
     --h-alert: #ee8d74; --h-cap: #cdbfa8;
-    --f-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
-    --f-latin: 'Cinzel', 'Times New Roman', serif;
     position: relative;
     overflow: hidden;
     padding-top: 66px; /* 固定ナビの高さ */
@@ -429,24 +437,24 @@
   .section-label {
     font-family: 'Cinzel', serif;
     font-size: 0.75rem;
-    letter-spacing: 0.4em;
+    letter-spacing: 0.32em;
     color: #8A6D2F;
     text-transform: uppercase;
     margin-bottom: 0.8rem;
     font-weight: 500;
   }
   .section-title {
-    font-family: 'Noto Sans JP', sans-serif;
+    font-family: var(--f-display);
     font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 500;
+    font-weight: 700;
     color: var(--brown-dark);
     margin-bottom: 1.2rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
   }
   .section-line {
     width: 40px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    height: 1px;
+    background: var(--gold);
     margin-bottom: 3rem;
     transition: width 0.6s ease;
   }
@@ -467,15 +475,18 @@
   .stats-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 0;
     margin-top: 4rem;
     text-align: center;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
   }
   .stat-item { padding: 2rem 1rem; }
+  .stat-item + .stat-item { border-left: 1px solid var(--hairline); }
   .stat-number {
     font-family: 'Cinzel', serif;
     font-size: 3.5rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--brown);
     line-height: 1;
     display: inline-block;
@@ -493,7 +504,7 @@
   }
 
   /* ─── Philosophy ─── */
-  .philosophy { background: var(--brown-dark); color: var(--white); }
+  .philosophy { background: linear-gradient(160deg, var(--brown-mid) 0%, var(--brown-dark) 55%); color: var(--white); }
   .philosophy .section-label { color: var(--gold-light); }
   .philosophy .section-title { color: var(--white); }
   .philosophy .section-line { background: var(--gold-light); }
@@ -513,7 +524,8 @@
     width: 100%;
     aspect-ratio: 4/3;
     object-fit: cover;
-    border-radius: 2px;
+    border-radius: 0;
+    border: 1px solid var(--hairline);
   }
 
   /* ─── Program ─── */
@@ -527,8 +539,8 @@
   .program-day {
     background: var(--white);
     padding: 3rem;
-    border-left: 3px solid var(--gold);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 1px solid var(--hairline);
   }
   .program-day:hover {
     transform: translateY(-4px);
@@ -543,9 +555,11 @@
   }
   .day-title {
     font-size: 1.3rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--brown-dark);
     margin: 0.5rem 0 0.3rem;
+    font-family: var(--f-display);
+    letter-spacing: 0.05em;
   }
   .day-time {
     font-size: 0.85rem;
@@ -593,12 +607,15 @@
   .instructor-card {
     background: var(--white);
     padding: 3rem;
+    border: 1px solid var(--hairline);
   }
   .instructor-name {
     font-size: 1.3rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--brown-dark);
     margin-bottom: 0.3rem;
+    font-family: var(--f-display);
+    letter-spacing: 0.05em;
   }
   .instructor-role {
     font-size: 0.85rem;
@@ -664,7 +681,7 @@
 
   /* ─── 2027 New ─── */
   .new-2027 {
-    background: var(--brown-dark);
+    background: linear-gradient(160deg, var(--brown-mid) 0%, var(--brown-dark) 55%);
     color: var(--white);
     position: relative;
     overflow: hidden;
@@ -732,11 +749,11 @@
   }
   .new-2027-catchcopy .catch-ja {
     display: block;
-    font-family: 'Noto Sans JP', sans-serif;
+    font-family: var(--f-display);
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 700;
     color: var(--white);
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
     margin-bottom: 0.5rem;
   }
   .new-2027-catchcopy .catch-brand {
@@ -772,10 +789,12 @@
   }
   .new-2027-card h3 {
     font-size: 1.1rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--white);
     margin-bottom: 0.8rem;
     line-height: 1.5;
+    font-family: var(--f-display);
+    letter-spacing: 0.04em;
   }
   .new-2027-card p {
     font-size: 0.88rem;
@@ -814,6 +833,10 @@
   }
   .nw { white-space: nowrap; }
   .details-grid, .detail-item, .detail-value { min-width: 0; }
+  /* 幅の狭い端末では、項目名を上・内容を下に積んで、料金がはみ出さないようにする */
+  @media (max-width: 360px) {
+    .detail-item { flex-direction: column; gap: 0.4rem; }
+  }
   .new-2027-price-sub {
     font-size: 0.85rem;
     color: rgba(255,255,255,0.6);
@@ -841,6 +864,7 @@
     text-align: center;
     min-width: 220px;
     position: relative;
+    border: 1px solid var(--hairline);
   }
   .schedule-item.sold-out { opacity: 0.6; }
   .schedule-item.sold-out::after {
@@ -922,11 +946,12 @@
   }
   .testimonial-card {
     background: var(--white);
-    border-radius: 12px;
+    border-radius: 0;
     padding: 2rem;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    box-shadow: none;
     position: relative;
     transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--hairline);
   }
   .testimonial-card:hover {
     transform: translateY(-4px);
@@ -976,6 +1001,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 0;
     background: var(--white);
+    border: 1px solid var(--hairline);
   }
   .detail-item {
     padding: 1.8rem 2.5rem;
@@ -999,7 +1025,7 @@
 
   /* ─── CTA ─── */
   .cta-section {
-    background: var(--brown-dark);
+    background: linear-gradient(160deg, var(--brown-mid) 0%, var(--brown-dark) 55%);
     text-align: center;
     padding: 5rem 2rem;
   }
@@ -1020,8 +1046,8 @@
     color: var(--brown-dark);
     text-decoration: none;
     font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     position: relative;
     overflow: hidden;
@@ -1079,6 +1105,8 @@
 
   /* ─── Responsive ─── */
   @media (max-width: 768px) {
+    /* backdrop-filter があると、全画面メニュー（position: fixed）がナビの枠内に閉じ込められる */
+    nav { backdrop-filter: none; }
     .nav-links { display: none; }
     .nav-links.active {
       display: flex;
@@ -1088,7 +1116,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(250, 246, 240, 0.98);
+      background: rgba(31, 18, 10, 0.98);
       justify-content: center;
       align-items: center;
       gap: 2.5rem;
@@ -1103,7 +1131,8 @@
       opacity: 1;
       transform: none;
     }
-    .stats-row { grid-template-columns: 1fr; gap: 1rem; }
+    .stats-row { grid-template-columns: 1fr; }
+    .stat-item + .stat-item { border-left: 0; border-top: 1px solid var(--hairline); }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .testimonial-cards { grid-template-columns: 1fr; }
     .details-grid { grid-template-columns: 1fr; }
@@ -1327,7 +1356,7 @@
 </header>
 
 <!-- Price Highlight Banner -->
-<div style="background:var(--brown-dark);text-align:center;padding:1.5rem 2rem;">
+<div style="background:var(--brown-dark);border-top:1px solid var(--hairline);text-align:center;padding:1.5rem 2rem;">
   <p style="color:var(--gold-light);font-size:0.95rem;letter-spacing:0.1em;margin:0;">
     初受講 <strong style="font-size:1.1em;">330,000円</strong>（税込）｜再聴講 <strong style="font-size:1.1em;">55,000円</strong>｜<span style="color:#e74c3c;font-weight:700;font-size:1.2em;">3回目以降 無料</span>
   </p>
@@ -1636,15 +1665,15 @@
       </div>
       <div class="detail-item">
         <span class="detail-label">会場</span>
-        <span class="detail-value">高田歯科（神戸市中央区）<br>および近隣会議室</span>
+        <span class="detail-value">高田歯科<span class="nw">（神戸市中央区）</span><br>および近隣会議室</span>
       </div>
       <div class="detail-item">
         <span class="detail-label">Day 1</span>
-        <span class="detail-value">土曜 11:00〜19:00（講義 7時間）</span>
+        <span class="detail-value"><span class="nw">土曜 11:00〜19:00</span><span class="nw">（講義 7時間）</span></span>
       </div>
       <div class="detail-item">
         <span class="detail-label">Day 2</span>
-        <span class="detail-value">日曜 9:30〜16:30（実習）</span>
+        <span class="detail-value"><span class="nw">日曜 9:30〜16:30</span><span class="nw">（実習）</span></span>
       </div>
     </div>
   </div>
@@ -1652,7 +1681,7 @@
 
 <!-- CTA (CREDセミナー用) -->
 <section class="cta-section">
-  <h2 class="section-title">C.R.E.D セミナー お申込み・お問い合わせ</h2>
+  <h2 class="section-title"><span class="nw">C.R.E.D セミナー</span> <span class="nw">お申込み・</span><span class="nw">お問い合わせ</span></h2>
   <p class="cta-text">
     定員3名の少人数制のため、<br>お早めのお申込みをおすすめします。
   </p>
